@@ -18,7 +18,3 @@ This project uses pytest for automated testing.
 To run the tests locally, execute:
 pytest
 (Note: Tests also run automatically on GitHub Actions on every push/PR to main).
-
-## Limitations
-* Uses a mock, hard-coded database instead of a live database (e.g., PostgreSQL).
-* Matching algorithm is basic and relies on exact string overlaps (case-insensitive).
