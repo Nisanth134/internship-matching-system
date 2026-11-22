@@ -72,12 +72,3 @@
   * **Repository Hygiene (`.gitignore`):** Added rules to exclude `venv/`, `__pycache__/`, `.pytest_cache/`, `.vscode/`, `.vs/`, and `.env` so only clean source files are tracked in Git.
 
 ---
-
-## 5. Summary Verification Matrix
-
-| Area | AI Assistance Used | How Our Team Verified the Output | Status |
-| :--- | :--- | :--- | :--- |
-| **Feature & Route Design** | Planned 3-tier structure, company metadata schema, and `/` → `/results` flow. | Manually tested form submissions, work-mode tie-breaking, and UI layout in browser. | Verified |
-| **Error & Edge-Case Handling** | Diagnosed `TypeError`, `KeyError`, and `GET /results` redirect behavior. | Tested invalid inputs in Python shell and verified browser redirect behavior. | Verified |
-| **Unit Testing (`pytest`)** | Generated edge-case test ideas for `tests/test_matcher.py`. | Ran `pytest` locally and verified green CI checks in GitHub Actions on Pull Requests. | Verified |
-| **Code Review & Deployment** | Reviewed `internship.copy()`, `.gitignore` rules, and `gunicorn` setup. | Reviewed Pull Request diffs with teammates and verified live site on Render. | Verified |
