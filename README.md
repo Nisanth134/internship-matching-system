@@ -32,7 +32,7 @@ Nisanth134 [Admin]:
 • Set up GitHub Actions workflow (pytest).
 • Helped Koushik design Index.html and results.html 
 • Made changes to app.py and helped Tanooj to make matcher.py
-• Reviewed and merged teammates' Pull Requests.
+• Reviewed and merged teammates' Pull Requests and deployed website on Render
 
 Koushik232008:
 
@@ -45,8 +45,8 @@ Koushik232008:
 Tanooj1207:
 
 • Configured requirements.txt (Flask, pytest,).
-• Deployed live web service on Render cloud.
-• Created the matcher.py
+• Helped test the server on Render
+• Created the main matcher.py backend
 • Made the README.md.
 • Helped Koushik to make index.html and results.html
 • Helped Koushik232008 by fixing errors in app.py
