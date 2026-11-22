@@ -3,11 +3,11 @@
 ### Structured Prompt Used
 > **Context:** We are building a 3-person Python and Flask web application (`InternMatch`) that matches students with internships based on technical skills and work-mode preferences.  
 > **Task:** Propose a modular project structure and feature plan separating the matching algorithm, web routes, frontend templates, and automated tests.  
-> **Constraints:** Keep the core matching logic independent of Flask so `pytest` can test it directly. Support a 12-company dataset with metadata (`location`, `work_mode`, `duration`, `stipend`) and avoid single-page reload scrolling issues.  
+> **Constraints:** Keep the core matching logic independent of Flask so `pytest` can test it directly. Support a company dataset with metadata (`location`, `work_mode`, `duration`, `stipend`) and avoid single-page reload scrolling issues.  
 > **Output Format:** File-by-file architecture plan and routing flow.
 
 ### How We Used & Verified the Output
-* **Architecture Adopted:** Split the application into `matcher.py` (pure Python set-intersection scoring), `app.py` (Flask routes and 12-company dataset), `templates/index.html` (application form), `templates/results.html` (dedicated dashboard subpage), and `tests/test_matcher.py` (`pytest` suite).
+* **Architecture Adopted:** Split the application into `matcher.py` (pure Python set-intersection scoring), `app.py` (Flask routes and company dataset), `templates/index.html` (application form), `templates/results.html` (dedicated dashboard subpage), and `tests/test_matcher.py` (`pytest` suite).
 * **Manual Adjustments & Verification:**
   * Refined the routing flow from a single `/` reload into two routes (`GET /` and `POST /results`) so submitting the form opens the results page directly at the top of the screen.
   * Added a secondary tie-breaking sort in `app.py` so internships matching the student's preferred `work_mode` (`Remote`, `Hybrid`, or `On-site`) rank higher when skill percentages are equal.
@@ -77,7 +77,7 @@
 
 | Area | AI Assistance Used | How Our Team Verified the Output | Status |
 | :--- | :--- | :--- | :--- |
-| **Feature & Route Design** | Planned 3-tier structure, 12-company metadata schema, and `/` → `/results` flow. | Manually tested form submissions, work-mode tie-breaking, and UI layout in browser. | Verified |
+| **Feature & Route Design** | Planned 3-tier structure, company metadata schema, and `/` → `/results` flow. | Manually tested form submissions, work-mode tie-breaking, and UI layout in browser. | Verified |
 | **Error & Edge-Case Handling** | Diagnosed `TypeError`, `KeyError`, and `GET /results` redirect behavior. | Tested invalid inputs in Python shell and verified browser redirect behavior. | Verified |
 | **Unit Testing (`pytest`)** | Generated edge-case test ideas for `tests/test_matcher.py`. | Ran `pytest` locally and verified green CI checks in GitHub Actions on Pull Requests. | Verified |
 | **Code Review & Deployment** | Reviewed `internship.copy()`, `.gitignore` rules, and `gunicorn` setup. | Reviewed Pull Request diffs with teammates and verified live site on Render. | Verified |
